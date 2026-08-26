@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для Сябы ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0d0a0c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 16px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1a0f13, #2a141c);
+            border-radius: 60px;
+            padding: 32px 24px 40px;
+            max-width: 460px;
+            width: 100%;
+            border: 1px solid rgba(255, 100, 140, 0.15);
+            box-shadow: 0 0 80px rgba(255, 50, 80, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 70% 30%, rgba(255, 70, 120, 0.08), transparent 70%);
+            pointer-events: none;
+            animation: breathe 4s infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            width: 100%;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .name {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffb3c6, #ff6b8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            animation: pop 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        .slide-text {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffe3e9;
+            line-height: 1.5;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 40px rgba(255, 100, 150, 0.1);
+            max-width: 90%;
+        }
+
+        .slide-sub {
+            font-size: 20px;
+            color: #c07a8a;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 200, 210, 0.1);
+            border-radius: 60px;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffb3c6;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+            cursor: pointer;
+            touch-action: manipulation;
+            flex: 1 1 120px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.92);
+            background: rgba(255, 77, 109, 0.15);
+        }
+
+        .btn-primary {
+            background: #ff4d6d;
+            border: none;
+            color: white;
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-primary:active {
+            background: #d93a56;
+        }
+
+        .btn-hidden {
+            display: none;
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 15px;
+            color: #5a3a44;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 18px;
+            width: 100%;
+        }
+
+        .footer strong {
+            color: #ff8aa3;
+        }
+
+        .dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px 0 0;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+        }
+
+        .dot.active-dot {
+            background: #ff4d6d;
+            box-shadow: 0 0 20px #ff4d6d;
+        }
+
+        @media (max-width: 440px) {
+            .name { font-size: 38px; }
+            .slide-text { font-size: 24px; }
+            .heart-icon { font-size: 48px; }
+            .btn { font-size: 16px; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="glow"></div>
+
+    <!-- Слайд 1 -->
+    <div class="slide active" data-index="0">
+        <div class="name">СЯБА</div>
+        <div class="heart-icon">💗</div>
+        <div class="slide-text">Ты — мой первый и последний выбор.</div>
+        <div class="slide-sub">и я не ошибаюсь</div>
+    </div>
+
+    <!-- Слайд 2 -->
+    <div class="slide" data-index="1">
+        <div class="name">СЯБА</div>
+        <div class="heart-icon">❤️‍🔥</div>
+        <div class="slide-text">Я просыпаюсь с мыслью о тебе</div>
+        <div class="slide-sub">и засыпаю с ней же</div>
+    </div>
+
+    <!-- Слайд 3 -->
+    <div class="slide" data-index="2">
+        <div class="name">СЯБА</div>
+        <div class="heart-icon">💖</div>
+        <div class="slide-text">Ты — мой покой</div>
+        <div class="slide-sub">и моя буря одновременно</div>
+    </div>
+
+    <!-- Слайд 4 -->
+    <div class="slide" data-index="3">
+        <div class="name">СЯБА</div>
+        <div class="heart-icon">🌸</div>
+        <div class="slide-text">Я выбираю тебя снова и снова</div>
+        <div class="slide-sub">без колебаний</div>
+    </div>
+
+    <!-- Слайд 5 (финал) -->
+    <div class="slide" data-index="4">
+        <div class="name">СЯБА</div>
+        <div class="heart-icon">🌹</div>
+        <div class="slide-text">Ты — не часть моей жизни</div>
+        <div class="slide-sub">ты — моя жизнь целиком</div>
+    </div>
+
+    <!-- Точки -->
+    <div class="dots" id="dotsContainer"></div>
+
+    <!-- Кнопки -->
+    <div class="btn-group">
+        <button class="btn" id="prevBtn">← Назад</button>
+        <button class="btn btn-primary" id="nextBtn">Дальше →</button>
+    </div>
+
+    <div class="footer">
+        <strong>Сяба</strong> → ты — моя вечность.
+    </div>
+</div>
+
+<script>
+    (function() {
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let current = 0;
+        const total = slides.length;
+
+        // Создать точки
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active-dot');
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.dot');
+
+        function goTo(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active-dot', i === index);
+            });
+            current = index;
+        }
+
+        function next() {
+            const nextIndex = (current + 1) % total;
+            goTo(nextIndex);
+        }
+
+        function prev() {
+            const prevIndex = (current - 1 + total) % total;
+            goTo(prevIndex);
+        }
+
+        nextBtn.addEventListener('click', next);
+        prevBtn.addEventListener('click', prev);
+
+        // Свайп для телефона
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const card = document.querySelector('.card');
+        card.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        card.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) {
+                    next();
+                } else {
+                    prev();
+                }
+            }
+        }, { passive: true });
+
+        // Клавиши
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') next();
+            if (e.key === 'ArrowLeft') prev();
+        });
+
+        // Показываем первый слайд
+        goTo(0);
+    })();
+</script>
+</body>
+</html>
